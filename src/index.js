@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
-import FixSearch from'./FixSearch';
+import FixSearch from'./function/FixSearch';
 
 // import reportWebVitals from './reportWebVitals';
 

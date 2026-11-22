@@ -372,6 +372,10 @@ div {
   position: relative;
 }
 
+/* .auth {
+  display: none;
+} */
+
 .sales-promotion > li {
   list-style: none;
 }

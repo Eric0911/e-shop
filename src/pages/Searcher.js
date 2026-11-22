@@ -3,8 +3,7 @@ import DropDown from './DropDown';
 
 function Searcher() {
   return (
-    <searcher>
-        <div className='header'>
+    <div className='header'>
           <div className='search-area'>
             <div className='logo'>
               <img src="/images/logo.png" alt="/"></img>
@@ -184,8 +183,7 @@ function Searcher() {
               <a href='/'>品牌旗艦館</a>
             </div>            
           </div>
-        </div>
-      </searcher>
+    </div>
   );
 }
 
