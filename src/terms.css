@@ -1,0 +1,47 @@
+.main-terms {
+  padding-top: 70px;
+  width: 1220px;
+  margin: 0 auto;
+}
+.main-terms h1 {
+  text-align: center;
+  margin-bottom: 32px;
+  display: block;
+}
+.main-terms .container {
+  margin-bottom: 32px;
+}
+.main-terms .container:not(:last-child) .colrumn {
+  padding-bottom: 32px;
+  border-bottom: 1px solid #d5a26f;
+}
+.main-terms .container .title {
+  color: #d5a26f;
+  font-size: 20px;
+  padding-bottom: 16px;
+}
+.main-terms .container p {
+  line-height: 1.5;
+}
+.main-terms .container p:not(:last-child) {
+  padding-bottom: 10px;
+}
+
+.footer.footer-terms {
+  height: calc(100vh - 64px);
+  display: flex;
+  flex-wrap: wrap;
+}
+.footer.footer-terms .copyright {
+  width: 100%;
+  height: 64px;
+}
+.footer.footer-terms .hero {
+  display: flex;
+  width: 100%;
+  height: calc(100% - 64px);
+}
+.footer.footer-terms .hero .container {
+  display: flex;
+  align-items: ceter;
+}/*# sourceMappingURL=terms.css.map */

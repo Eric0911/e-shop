@@ -1,0 +1,45 @@
+.out-window {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+}
+
+.in-window {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+  z-index: 20;
+  min-height: fit-content;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.in-window h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.in-window button {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  fontSize: 22px;
+  color: #888;
+  cursor: pointer;
+  lineHeight: 1;
+}/*# sourceMappingURL=login.css.map */

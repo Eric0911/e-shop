@@ -1,6 +1,7 @@
 import './style.css';
 import React from 'react';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Home from './pages/Home';
@@ -14,6 +15,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} >
           <Route path="/Login" element={<Login />} />
+          <Route path="register" element={<Register />} />
         </Route>
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />

@@ -372,10 +372,6 @@ div {
   position: relative;
 }
 
-/* .auth {
-  display: none;
-} */
-
 .sales-promotion > li {
   list-style: none;
 }
@@ -453,7 +449,7 @@ a {
   width: 32px;
   height: 56px;
   padding: 4px;
-  background-color: rgb(0 0 0/var(--tw-bg-opacity, 0.3));
+  background-color: rgb(0, 0, 0, var(--tw-bg-opacity, 0.3));
 }
 
 .slide01 .swiper .swiper-button-prev, .slide02 .swiper .swiper-button-prev,
@@ -535,7 +531,7 @@ a {
   width: 12px; /* 變寬的效果 */
   height: 4px;
   border-radius: 2px;
-  background-color: rgb(214 40 114/var(--tw-bg-opacity, 1));
+  background-color: rgb(214, 40, 114, var(--tw-bg-opacity, 1));
 }
 
 .content0 {

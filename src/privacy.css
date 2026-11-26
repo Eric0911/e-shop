@@ -1,0 +1,50 @@
+.main-privacy {
+  padding-top: 70px;
+  width: 1220px;
+  margin: 0 auto;
+}
+.main-privacy h1 {
+  text-align: center;
+  margin-bottom: 32px;
+  display: block;
+}
+.main-privacy .container {
+  margin-bottom: 32px;
+}
+.main-privacy .container:not(:last-child) .colrumn {
+  padding-bottom: 32px;
+  border-bottom: 1px solid #d5a26f;
+}
+.main-privacy .container .title {
+  color: #d5a26f;
+  font-size: 20px;
+  padding-bottom: 16px;
+}
+.main-privacy .container li:not(:last-child) {
+  padding-bottom: 10px;
+}
+.main-privacy .container p {
+  line-height: 1.5;
+}
+.main-privacy .container p:not(:last-child) {
+  padding-bottom: 10px;
+}
+
+.footer.footer-privacy {
+  height: calc(100vh - 64px);
+  display: flex;
+  flex-wrap: wrap;
+}
+.footer.footer-privacy .copyright {
+  width: 100%;
+  height: 64px;
+}
+.footer.footer-privacy .hero {
+  display: flex;
+  width: 100%;
+  height: calc(100% - 64px);
+}
+.footer.footer-privacy .hero .container {
+  display: flex;
+  align-items: ceter;
+}/*# sourceMappingURL=privacy.css.map */

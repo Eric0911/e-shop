@@ -44,7 +44,7 @@ function Header() {
                     <Link to="/Login" id="login">登入</Link>
                   </li>
                   <li className='menu-bar cursor-color unauth'>
-                    <a href='/'>註冊</a>
+                    <Link to="/register">註冊</Link>
                   </li>
                 </>
               )}
