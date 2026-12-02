@@ -1,195 +1,438 @@
 .register-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999999;
-  
-    .register-card {
-      width: 90%;
-      max-width: 420px;
-      padding: 32px 28px;
-      background-color: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-      position: relative;
-      box-sizing: border-box;
-  
-      .close-btn {
-        position: absolute;
-        top: 14px;
-        right: 16px;
-        background: none;
-        border: none;
-        font-size: 24px;
-        color: #888;
-        cursor: pointer;
-        line-height: 1;
-  
-        &:hover {
-          color: #333;
-        }
-      }
-  
-      .register-title {
-        text-align: center;
-        font-size: 22px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+
+  .register-card {
+    width: 92%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px 28px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    position: relative;
+    box-sizing: border-box;
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: #888;
+      cursor: pointer;
+      line-height: 1;
+
+      &:hover {
         color: #333;
-        margin: 0 0 16px;
-        font-weight: 600;
       }
-  
-      .step-indicator {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 20px;
-        font-size: 13px;
-        color: #999;
-  
-        span.active {
-          color: #d62872;
-          font-weight: bold;
-        }
-  
-        span.done {
-          color: #2e7d32;
-        }
-      }
-  
-      .error-banner {
-        background-color: #fff2f0;
-        border: 1px solid #ffccc7;
-        color: #cf1322;
-        font-size: 13px;
-        padding: 8px 12px;
-        border-radius: 6px;
-        margin-bottom: 16px;
-        text-align: left;
-      }
-  
-      .register-form {
+    }
+
+    /* momo 三步驟圓圈進度條 */
+    .momo-stepper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+
+      .step-item {
         display: flex;
         flex-direction: column;
-        gap: 16px;
-  
-        .form-group {
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #999;
+
+        .circle {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background-color: #dcdcdc;
+          color: #fff;
           display: flex;
-          flex-direction: column;
-          text-align: left;
-          gap: 6px;
-  
-          label {
-            font-size: 14px;
-            color: #444;
-            font-weight: 500;
+          justify-content: center;
+          align-items: center;
+          font-size: 14px;
+          font-weight: 600;
+        }
+
+        &.active {
+          color: #d62872;
+          font-weight: 600;
+
+          .circle {
+            background-color: #d62872;
           }
-  
+        }
+      }
+
+      .arrow {
+        margin-top: 6px;
+        color: #dcdcdc;
+        font-size: 16px;
+
+        &.active {
+          color: #d62872;
+        }
+      }
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      text-align: left;
+      padding-bottom: 12px;
+      margin: 0 0 18px;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .error-banner {
+      background-color: #fff2f0;
+      border: 1px solid #ffccc7;
+      color: #cf1322;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    /* 步驟 1 & 2 表單樣式 */
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        gap: 6px;
+
+        label {
+          font-size: 14px;
+          color: #444;
+          font-weight: 500;
+        }
+
+        input {
+          height: 42px;
+          padding: 0 12px;
+          border: 1px solid #dcdcdc;
+          border-radius: 6px;
+          font-size: 14px;
+          outline: none;
+
+          &:focus {
+            border-color: #d62872;
+          }
+        }
+
+        .code-input-row {
+          display: flex;
+          gap: 8px;
+
           input {
-            height: 42px;
-            padding: 0 12px;
-            border: 1px solid #dcdcdc;
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-  
-            &:focus {
-              border-color: #d62872;
-            }
+            flex: 1;
+            min-width: 0;
           }
-  
-          .code-input-row {
-            display: flex;
-            gap: 8px;
-  
-            input {
-              flex: 1;
+
+          .send-code-btn {
+            position: static;
+            height: 42px;
+            padding: 0 14px;
+            background-color: #fff0f6;
+            color: #d62872;
+            border: 1px solid #d62872;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+
+            &:hover:not(:disabled) {
+              background-color: #d62872;
+              color: #fff;
             }
-  
-            .send-code-btn {
-              padding: 0 14px;
-              background-color: #fff0f6;
-              color: #d62872;
-              border: 1px solid #d62872;
-              border-radius: 6px;
-              font-size: 13px;
-              cursor: pointer;
-              white-space: nowrap;
-  
-              &:hover:not(:disabled) {
-                background-color: #d62872;
-                color: #fff;
-              }
-  
-              &:disabled {
-                border-color: #ccc;
-                color: #999;
-                background-color: #f5f5f5;
-                cursor: not-allowed;
-              }
+
+            &:disabled {
+              border-color: #ccc;
+              color: #999;
+              background-color: #f5f5f5;
+              cursor: not-allowed;
             }
           }
         }
-  
-        .terms-checkbox {
+      }
+
+      .terms-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #666;
+        text-align: left;
+
+        a {
+          color: #d62872;
+          text-decoration: none;
+        }
+      }
+
+      .submit-btn {
+        position: static;
+        width: 100%;
+        height: 44px;
+        background-color: #d62872;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 4px;
+
+        &:hover {
+          background-color: #b81d5e;
+        }
+      }
+    }
+
+    /* 步驟 2：momo 底線式密碼設定表單 */
+    .momo-password-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: left;
+
+      .underline-field {
+        .input-line {
           display: flex;
           align-items: center;
-          gap: 8px;
-          font-size: 12px;
-          color: #666;
-          text-align: left;
-  
-          a {
-            color: #d62872;
-            text-decoration: none;
-  
-            &:hover {
-              text-decoration: underline;
+          border-bottom: 1px solid #e5e5e5;
+          padding-bottom: 8px;
+
+          &:focus-within {
+            border-bottom-color: #d62872;
+          }
+
+          label {
+            width: 76px;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+          }
+
+          input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: #333;
+            background: transparent;
+            letter-spacing: 1px;
+
+            &::placeholder {
+              color: #bbb;
+              letter-spacing: normal;
+              font-size: 14px;
+            }
+          }
+
+          /* 右側操作區（圓底白叉 + 眼睛） */
+          .field-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            margin-left: 8px;
+
+            /* 淺灰圓底白叉清除鈕 */
+            .clear-circle-btn {
+              position: static;
+              width: 18px;
+              height: 18px;
+              border-radius: 50%;
+              background-color: #cccccc;
+              color: #ffffff;
+              border: none;
+              font-size: 13px;
+              line-height: 1;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 0;
+              cursor: pointer;
+
+              &:hover {
+                background-color: #999999;
+              }
+            }
+
+            /* 淺灰色斜線眼睛按鈕 */
+            .momo-eye-btn {
+              position: static;
+              background: none;
+              border: none;
+              padding: 0;
+              color: #b5b5b5;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+
+              &:hover {
+                color: #777777;
+              }
             }
           }
         }
-  
-        .submit-btn {
-          height: 44px;
+
+        .helper-text {
+          margin: 6px 0 0;
+          font-size: 12px;
+          color: #999999;
+        }
+      }
+
+      /* 膠囊型桃紅「下一步」按鈕 */
+      .momo-pill-next-btn {
+        position: static;
+        width: 100%;
+        height: 46px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 23px;
+        background-color: #d62872;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: #b81d5e;
+        }
+      }
+    }
+
+    /* 步驟 3：momo 會員資料底線式表單 */
+    .momo-profile-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+
+      .underline-field {
+        .input-line {
+          display: flex;
+          align-items: center;
+          border-bottom: 1px solid #e5e5e5;
+          padding-bottom: 8px;
+
+          &:focus-within {
+            border-bottom-color: #d62872;
+          }
+
+          label {
+            width: 72px;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+
+            .required {
+              color: #e60012;
+              margin-left: 2px;
+            }
+          }
+
+          input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+            background: transparent;
+
+            &::placeholder {
+              color: #bbb;
+            }
+          }
+        }
+
+        .helper-text {
+          margin: 5px 0 0;
+          font-size: 12px;
+          color: #999;
+        }
+      }
+
+      .newsletter-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        font-size: 13px;
+        color: #555;
+
+        input[type="checkbox"] {
+          accent-color: #333;
+          width: 15px;
+          height: 15px;
+        }
+      }
+
+      /* 膠囊型註冊按鈕（未填完呈淺灰、填完呈桃紅） */
+      .register-pill-btn {
+        position: static;
+        width: 100%;
+        height: 46px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 23px;
+        background-color: #d3d3d3;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &.ready {
           background-color: #d62872;
-          color: #ffffff;
-          border: none;
-          border-radius: 6px;
-          font-size: 16px;
-          font-weight: 600;
-          cursor: pointer;
-          margin-top: 4px;
-          transition: background-color 0.2s;
-  
+
           &:hover {
             background-color: #b81d5e;
           }
         }
       }
-  
-      .switch-login {
-        margin-top: 20px;
-        font-size: 13px;
-        color: #666;
-        text-align: center;
-  
-        a {
-          color: #d62872;
-          font-weight: 600;
-          text-decoration: none;
-          margin-left: 4px;
-  
-          &:hover {
-            text-decoration: underline;
-          }
-        }
+    }
+
+    .switch-login {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+
+      a {
+        color: #d62872;
+        font-weight: 600;
+        text-decoration: none;
+        margin-left: 4px;
       }
     }
   }
+}

@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .out-window {
   position: fixed;
   top: 0;
@@ -10,36 +11,32 @@
   align-items: center;
   z-index: 999999;
 }
-
-.in-window {
-  max-width: 400px;
-  margin: 50px auto;
-  padding: 30px;
-  background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  text-align: center;
+.out-window .in-window {
   position: relative;
-  z-index: 20;
-  min-height: fit-content;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
+  width: 90%;
+  max-width: 400px;
+  padding: 30px 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  box-sizing: border-box;
 }
-
-.in-window h2 {
-  margin-bottom: 20px;
-  color: #333;
-}
-
-.in-window button {
+.out-window .in-window button[aria-label=關閉登入視窗] {
   position: absolute;
   top: 12px;
   right: 15px;
   background: none;
   border: none;
-  fontSize: 22px;
+  font-size: 22px;
   color: #888;
   cursor: pointer;
-  lineHeight: 1;
+  line-height: 1;
+}
+.out-window .in-window button[aria-label=關閉登入視窗]:hover {
+  color: #333;
+}
+.out-window .in-window h2 {
+  margin-bottom: 20px;
+  color: #333;
 }/*# sourceMappingURL=login.css.map */

@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .register-overlay {
   position: fixed;
   top: 0;
@@ -11,8 +12,10 @@
   z-index: 999999;
 }
 .register-overlay .register-card {
-  width: 90%;
-  max-width: 420px;
+  width: 92%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
   padding: 32px 28px;
   background-color: #ffffff;
   border-radius: 12px;
@@ -34,28 +37,59 @@
 .register-overlay .register-card .close-btn:hover {
   color: #333;
 }
-.register-overlay .register-card .register-title {
-  text-align: center;
-  font-size: 22px;
-  color: #333;
-  margin: 0 0 16px;
-  font-weight: 600;
+.register-overlay .register-card {
+  /* momo 三步驟圓圈進度條 */
 }
-.register-overlay .register-card .step-indicator {
+.register-overlay .register-card .momo-stepper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.register-overlay .register-card .momo-stepper .step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #999;
+}
+.register-overlay .register-card .momo-stepper .step-item .circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #dcdcdc;
+  color: #fff;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  font-size: 13px;
-  color: #999;
+  font-size: 14px;
+  font-weight: 600;
 }
-.register-overlay .register-card .step-indicator span.active {
+.register-overlay .register-card .momo-stepper .step-item.active {
   color: #d62872;
-  font-weight: bold;
+  font-weight: 600;
 }
-.register-overlay .register-card .step-indicator span.done {
-  color: #2e7d32;
+.register-overlay .register-card .momo-stepper .step-item.active .circle {
+  background-color: #d62872;
+}
+.register-overlay .register-card .momo-stepper .arrow {
+  margin-top: 6px;
+  color: #dcdcdc;
+  font-size: 16px;
+}
+.register-overlay .register-card .momo-stepper .arrow.active {
+  color: #d62872;
+}
+.register-overlay .register-card .section-heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  text-align: left;
+  padding-bottom: 12px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid #efefef;
 }
 .register-overlay .register-card .error-banner {
   background-color: #fff2f0;
@@ -66,6 +100,9 @@
   border-radius: 6px;
   margin-bottom: 16px;
   text-align: left;
+}
+.register-overlay .register-card {
+  /* 步驟 1 & 2 表單樣式 */
 }
 .register-overlay .register-card .register-form {
   display: flex;
@@ -90,7 +127,6 @@
   border-radius: 6px;
   font-size: 14px;
   outline: none;
-  transition: border-color 0.2s;
 }
 .register-overlay .register-card .register-form .form-group input:focus {
   border-color: #d62872;
@@ -101,8 +137,11 @@
 }
 .register-overlay .register-card .register-form .form-group .code-input-row input {
   flex: 1;
+  min-width: 0;
 }
 .register-overlay .register-card .register-form .form-group .code-input-row .send-code-btn {
+  position: static;
+  height: 42px;
   padding: 0 14px;
   background-color: #fff0f6;
   color: #d62872;
@@ -134,10 +173,9 @@
   color: #d62872;
   text-decoration: none;
 }
-.register-overlay .register-card .register-form .terms-checkbox a:hover {
-  text-decoration: underline;
-}
 .register-overlay .register-card .register-form .submit-btn {
+  position: static;
+  width: 100%;
   height: 44px;
   background-color: #d62872;
   color: #ffffff;
@@ -147,9 +185,201 @@
   font-weight: 600;
   cursor: pointer;
   margin-top: 4px;
-  transition: background-color 0.2s;
 }
 .register-overlay .register-card .register-form .submit-btn:hover {
+  background-color: #b81d5e;
+}
+.register-overlay .register-card {
+  /* 步驟 2：momo 底線式密碼設定表單 */
+}
+.register-overlay .register-card .momo-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 8px;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line:focus-within {
+  border-bottom-color: #d62872;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line label {
+  width: 76px;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #333;
+  background: transparent;
+  letter-spacing: 1px;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line input::placeholder {
+  color: #bbb;
+  letter-spacing: normal;
+  font-size: 14px;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line {
+  /* 右側操作區（圓底白叉 + 眼睛） */
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line .field-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: 8px;
+  /* 淺灰圓底白叉清除鈕 */
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line .field-actions .clear-circle-btn {
+  position: static;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #cccccc;
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line .field-actions .clear-circle-btn:hover {
+  background-color: #999999;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line .field-actions {
+  /* 淺灰色斜線眼睛按鈕 */
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line .field-actions .momo-eye-btn {
+  position: static;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #b5b5b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.register-overlay .register-card .momo-password-form .underline-field .input-line .field-actions .momo-eye-btn:hover {
+  color: #777777;
+}
+.register-overlay .register-card .momo-password-form .underline-field .helper-text {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #999999;
+}
+.register-overlay .register-card .momo-password-form {
+  /* 膠囊型桃紅「下一步」按鈕 */
+}
+.register-overlay .register-card .momo-password-form .momo-pill-next-btn {
+  position: static;
+  width: 100%;
+  height: 46px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 23px;
+  background-color: #d62872;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.register-overlay .register-card .momo-password-form .momo-pill-next-btn:hover {
+  background-color: #b81d5e;
+}
+.register-overlay .register-card {
+  /* 步驟 3：momo 會員資料底線式表單 */
+}
+.register-overlay .register-card .momo-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+.register-overlay .register-card .momo-profile-form .underline-field .input-line {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 8px;
+}
+.register-overlay .register-card .momo-profile-form .underline-field .input-line:focus-within {
+  border-bottom-color: #d62872;
+}
+.register-overlay .register-card .momo-profile-form .underline-field .input-line label {
+  width: 72px;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+.register-overlay .register-card .momo-profile-form .underline-field .input-line label .required {
+  color: #e60012;
+  margin-left: 2px;
+}
+.register-overlay .register-card .momo-profile-form .underline-field .input-line input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+}
+.register-overlay .register-card .momo-profile-form .underline-field .input-line input::placeholder {
+  color: #bbb;
+}
+.register-overlay .register-card .momo-profile-form .underline-field .helper-text {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: #999;
+}
+.register-overlay .register-card .momo-profile-form .newsletter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #555;
+}
+.register-overlay .register-card .momo-profile-form .newsletter-checkbox input[type=checkbox] {
+  accent-color: #333;
+  width: 15px;
+  height: 15px;
+}
+.register-overlay .register-card .momo-profile-form {
+  /* 膠囊型註冊按鈕（未填完呈淺灰、填完呈桃紅） */
+}
+.register-overlay .register-card .momo-profile-form .register-pill-btn {
+  position: static;
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 23px;
+  background-color: #d3d3d3;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.register-overlay .register-card .momo-profile-form .register-pill-btn.ready {
+  background-color: #d62872;
+}
+.register-overlay .register-card .momo-profile-form .register-pill-btn.ready:hover {
   background-color: #b81d5e;
 }
 .register-overlay .register-card .switch-login {
@@ -163,7 +393,4 @@
   font-weight: 600;
   text-decoration: none;
   margin-left: 4px;
-}
-.register-overlay .register-card .switch-login a:hover {
-  text-decoration: underline;
-}/*# sourceMappingURL=register.css.map */
+}/*# sourceMappingURL=Register.css.map */

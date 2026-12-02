@@ -2,26 +2,39 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import firebase from "firebase/compat/app";
 import "firebase/compat/auth";
-import { auth } from "../function/FirebaseConfig"; // 沿用你專案的 FirebaseConfig
+import "firebase/compat/firestore"; // 若要將會員資料存入 Firestore 可保留
+import { auth } from "../function/FirebaseConfig";
 import "../css/register.scss";
 
 function Register() {
   const navigate = useNavigate();
 
-  // 控制註冊步驟：1 = 手機驗證, 2 = 填寫密碼與會員資料
+  // 控制註冊步驟：1 = 手機認證, 2 = 設定密碼, 3 = 會員資料
   const [step, setStep] = useState(1);
 
-  // 表單欄位狀態
+  // 步驟 1 狀態：手機驗證
   const [phone, setPhone] = useState("");
   const [verifyCode, setVerifyCode] = useState("");
+  const [agreeTerms, setAgreeTerms] = useState(false);
+  const [countdown, setCountdown] = useState(0);
+  const [confirmationResult, setConfirmationResult] = useState(null);
+
+  // 步驟 2 狀態：設定密碼
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [agreeTerms, setAgreeTerms] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  // 倒數計時與提示訊息
-  const [countdown, setCountdown] = useState(0);
+  // 步驟 3 狀態：會員資料（對應你提供的 momo 畫面）
+  const [fullName, setFullName] = useState("");
+  const [birthday, setBirthday] = useState("");
+  const [email, setEmail] = useState("");
+  const [referralCode, setReferralCode] = useState("");
+  const [subscribeNewsletter, setSubscribeNewsletter] = useState(true);
+
+  // 錯誤提示與送出狀態
   const [errorMsg, setErrorMsg] = useState("");
-  const [confirmationResult, setConfirmationResult] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // 關閉註冊視窗（導回首頁）
   const handleClose = () => {
@@ -37,7 +50,7 @@ function Register() {
     return () => clearInterval(timer);
   }, [countdown]);
 
-  // 在元件關閉時清理 reCAPTCHA
+  // 元件關閉時清理 reCAPTCHA，避免再次開啟報錯
   useEffect(() => {
     return () => {
       if (window.recaptchaVerifier) {
@@ -47,31 +60,31 @@ function Register() {
     };
   }, []);
 
+  // 【步驟 1】發送簡訊驗證碼
   const handleSendCode = async () => {
     setErrorMsg("");
     if (!/^09\d{8}$/.test(phone)) {
       setErrorMsg("請輸入正確的 10 碼手機號碼（例如：0912345678）");
       return;
     }
-  
+
     try {
-      // 先清理可能殘留的舊實例，確保綁定到目前畫面上的 #recaptcha-container
       if (window.recaptchaVerifier) {
         window.recaptchaVerifier.clear();
         window.recaptchaVerifier = null;
       }
-  
+
       window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
         "recaptcha-container",
         { size: "invisible" }
       );
-  
+
       const formattedPhone = "+886" + phone.substring(1);
       const confirmation = await auth.signInWithPhoneNumber(
         formattedPhone,
         window.recaptchaVerifier
       );
-  
+
       setConfirmationResult(confirmation);
       setCountdown(60);
     } catch (error) {
@@ -84,7 +97,7 @@ function Register() {
     }
   };
 
-  // 步驟一送出：驗證簡訊碼
+  // 【步驟 1 送出】驗證簡訊碼 -> 進入步驟 2
   const handleVerifyStep1 = async (e) => {
     e.preventDefault();
     setErrorMsg("");
@@ -101,7 +114,7 @@ function Register() {
     try {
       if (confirmationResult) {
         await confirmationResult.confirm(verifyCode);
-        setStep(2); // 驗證成功，進入第二步設定密碼
+        setStep(2);
       } else {
         setErrorMsg("請先點擊「取得驗證碼」");
       }
@@ -110,8 +123,8 @@ function Register() {
     }
   };
 
-  // 步驟二送出：完成註冊
-  const handleCompleteRegister = (e) => {
+  // 【步驟 2 送出】檢查密碼 -> 進入步驟 3（會員資料）
+  const handleStep2Submit = (e) => {
     e.preventDefault();
     setErrorMsg("");
 
@@ -124,14 +137,65 @@ function Register() {
       return;
     }
 
-    // 此處可搭配 Firestore 儲存會員額外資料（如手機號碼、建立時間）
-    navigate("/"); // 註冊完成自動導回首頁並關閉彈窗
+    setStep(3);
   };
 
+  // 【步驟 3 送出】檢查會員資料並完成註冊
+  const handleCompleteRegister = async (e) => {
+    e.preventDefault();
+    setErrorMsg("");
+
+    if (!fullName.trim()) {
+      setErrorMsg("請填寫真實中文姓名");
+      return;
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setErrorMsg("請填寫正確的 Email 信箱");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const currentUser = auth.currentUser;
+      if (currentUser) {
+        // 1. 更新 Firebase Auth 顯示名稱
+        await currentUser.updateProfile({
+          displayName: fullName.trim(),
+        });
+
+        // 2. 將完整會員資料寫入 Firestore 的 users 集合（若專案有啟用 Firestore）
+        const db = firebase.firestore();
+        await db.collection("users").doc(currentUser.uid).set(
+          {
+            uid: currentUser.uid,
+            phone,
+            name: fullName.trim(),
+            birthday: birthday || "",
+            email: email.trim(),
+            referralCode: referralCode.trim(),
+            subscribeNewsletter,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          },
+          { merge: true }
+        );
+      }
+
+      // 註冊完成，自動關閉彈窗並導回首頁
+      navigate("/");
+    } catch (error) {
+      console.error("儲存會員資料失敗：", error);
+      // 即使 Firestore 尚未設定規則，也先完成畫面跳轉
+      navigate("/");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // 判斷步驟 3 必填欄位是否皆已填寫（用來控制註冊按鈕顏色）
+  const isStep3Valid = fullName.trim() !== "" && email.trim() !== "";
+
   return (
-    /* 外層：半透明黑底遮罩，點擊白框外離開[cite: 2] */
     <div className="register-overlay" onClick={handleClose}>
-      {/* 內層：白色註冊卡片，阻止點擊事件穿透[cite: 2] */}
       <div className="register-card" onClick={(e) => e.stopPropagation()}>
         <button
           type="button"
@@ -142,20 +206,31 @@ function Register() {
           &times;
         </button>
 
-        <h2 className="register-title">會員註冊</h2>
-
-        {/* 步驟指示條（momo 風格分步引導） */}
-        <div className="step-indicator">
-          <span className={step === 1 ? "active" : "done"}>1. 手機驗證</span>
-          <span className="divider">›</span>
-          <span className={step === 2 ? "active" : ""}>2. 設定資料</span>
+        {/* momo 風格圓圈三步驟進度條 */}
+        <div className="momo-stepper">
+          <div className={`step-item ${step >= 1 ? "active" : ""}`}>
+            <div className="circle">{step > 1 ? "✓" : "1"}</div>
+            <span>手機認證</span>
+          </div>
+          <div className={`arrow ${step >= 2 ? "active" : ""}`}>⟶</div>
+          <div className={`step-item ${step >= 2 ? "active" : ""}`}>
+            <div className="circle">{step > 2 ? "✓" : "2"}</div>
+            <span>設定密碼</span>
+          </div>
+          <div className={`arrow ${step >= 3 ? "active" : ""}`}>⟶</div>
+          <div className={`step-item ${step === 3 ? "active" : ""}`}>
+            <div className="circle">3</div>
+            <span>會員資料</span>
+          </div>
         </div>
 
         {/* 錯誤提示區塊 */}
         {errorMsg && <div className="error-banner">{errorMsg}</div>}
 
-        {step === 1 ? (
+        {/* ==================== 步驟 1：手機認證 ==================== */}
+        {step === 1 && (
           <form onSubmit={handleVerifyStep1} className="register-form">
+            <h2 className="section-heading">手機認證</h2>
             <div className="form-group">
               <label>手機號碼</label>
               <input
@@ -191,7 +266,6 @@ function Register() {
               </div>
             </div>
 
-            {/* 條款同意勾選框（連結至你設定的 /terms 與 /privacy）[cite: 1, 2] */}
             <div className="terms-checkbox">
               <input
                 type="checkbox"
@@ -215,42 +289,216 @@ function Register() {
               下一步
             </button>
           </form>
-        ) : (
-          <form onSubmit={handleCompleteRegister} className="register-form">
-            <div className="form-group">
-              <label>設定登入密碼</label>
-              <input
-                type="password"
-                placeholder="請輸入 6 碼以上英數字密碼"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
+        )}
+
+        {/* ==================== 步驟 2：設定密碼（momo 風格） ==================== */}
+        {step === 2 && (
+          <form onSubmit={handleStep2Submit} className="momo-password-form">
+            <h2 className="section-heading">設定密碼</h2>
+
+            {/* 密碼欄位 */}
+            <div className="underline-field">
+              <div className="input-line">
+                <label>密碼</label>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="請輸入密碼"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <div className="field-actions">
+                  {/* 有輸入文字時才顯示「圓底白叉」一鍵清除按鈕 */}
+                  {password && (
+                    <button
+                      type="button"
+                      className="clear-circle-btn"
+                      onClick={() => setPassword("")}
+                      aria-label="清除密碼"
+                    >
+                      &times;
+                    </button>
+                  )}
+                  {/* 切換顯示/隱藏密碼的眼睛圖示 */}
+                  <button
+                    type="button"
+                    className="momo-eye-btn"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "隱藏密碼" : "顯示密碼"}
+                  >
+                    {showPassword ? (
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                        <line x1="2" y1="2" x2="22" y2="22" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+              </div>
+              <p className="helper-text">
+                密碼需為6-15位英數字混合，英文需區分大小寫。
+              </p>
             </div>
 
-            <div className="form-group">
-              <label>確認密碼</label>
-              <input
-                type="password"
-                placeholder="請再次輸入密碼"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-              />
+            {/* 確認密碼欄位 */}
+            <div className="underline-field">
+              <div className="input-line">
+                <label>確認密碼</label>
+                <input
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder="請再次輸入密碼"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                />
+                <div className="field-actions">
+                  {confirmPassword && (
+                    <button
+                      type="button"
+                      className="clear-circle-btn"
+                      onClick={() => setConfirmPassword("")}
+                      aria-label="清除確認密碼"
+                    >
+                      &times;
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="momo-eye-btn"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    aria-label={showConfirmPassword ? "隱藏確認密碼" : "顯示確認密碼"}
+                  >
+                    {showConfirmPassword ? (
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                        <line x1="2" y1="2" x2="22" y2="22" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <button type="submit" className="submit-btn">
-              完成註冊
+            {/* 滿版桃紅膠囊型「下一步」按鈕 */}
+            <button type="submit" className="momo-pill-next-btn">
+              下一步
             </button>
           </form>
         )}
 
-        {/* 底部切換至登入連結 */}
-        <div className="switch-login">
-          已經是會員了嗎？<Link to="/Login">立即登入</Link>
-        </div>
+        {/* ==================== 步驟 3：會員資料（截圖畫面） ==================== */}
+        {step === 3 && (
+          <form onSubmit={handleCompleteRegister} className="momo-profile-form">
+            <h2 className="section-heading">會員資料</h2>
 
-        {/* Firebase 隱形驗證容器 */}
+            {/* 姓名（必填） */}
+            <div className="underline-field">
+              <div className="input-line">
+                <label>
+                  姓名<span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="請填寫真實中文姓名"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  required
+                />
+              </div>
+              <p className="helper-text">請填寫真實中文姓名，避免影響退款資料核對</p>
+            </div>
+
+            {/* 生日 */}
+            <div className="underline-field">
+              <div className="input-line">
+                <label>生日</label>
+                <input
+                  type="text"
+                  onFocus={(e) => (e.target.type = "date")}
+                  onBlur={(e) => {
+                    if (!e.target.value) e.target.type = "text";
+                  }}
+                  placeholder="請輸入您的出生年月日"
+                  value={birthday}
+                  onChange={(e) => setBirthday(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {/* Email（必填） */}
+            <div className="underline-field">
+              <div className="input-line">
+                <label>
+                  Email<span className="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  placeholder="example@mail.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <p className="helper-text">請填寫正確的Email信箱</p>
+            </div>
+
+            {/* 推薦碼 */}
+            <div className="underline-field">
+              <div className="input-line">
+                <label>推薦碼</label>
+                <input
+                  type="text"
+                  placeholder="輸入推薦人推薦碼(會員編號)※非必填"
+                  value={referralCode}
+                  onChange={(e) => setReferralCode(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {/* 電子報勾選 */}
+            <div className="newsletter-checkbox">
+              <input
+                type="checkbox"
+                id="subscribeNewsletter"
+                checked={subscribeNewsletter}
+                onChange={(e) => setSubscribeNewsletter(e.target.checked)}
+              />
+              <label htmlFor="subscribeNewsletter">
+                我願意收到電子報並享多重會員折扣訊息
+              </label>
+            </div>
+
+            {/* 註冊按鈕：未填完必填時呈淺灰色，填完變桃紅色 */}
+            <button
+              type="submit"
+              className={`register-pill-btn ${isStep3Valid ? "ready" : ""}`}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "處理中..." : "註冊"}
+            </button>
+          </form>
+        )}
+
+        {step === 1 && (
+          <div className="switch-login">
+            已經是會員了嗎？<Link to="/Login">立即登入</Link>
+          </div>
+        )}
+
         <div id="recaptcha-container"></div>
       </div>
     </div>

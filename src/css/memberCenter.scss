@@ -1,0 +1,253 @@
+.member-loading {
+    text-align: center;
+    padding: 80px 20px;
+    color: #666;
+    font-size: 16px;
+  }
+  
+  .member-center-page {
+    background-color: #f5f5f5;
+    min-height: calc(100vh - 80px);
+    padding: 36px 20px;
+  
+    .member-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+  
+      @media (max-width: 768px) {
+        flex-direction: column;
+      }
+  
+      /* 左側邊欄 */
+      .member-sidebar {
+        width: 240px;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 24px 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
+  
+        @media (max-width: 768px) {
+          width: 100%;
+          box-sizing: border-box;
+        }
+  
+        .profile-summary {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding-bottom: 20px;
+          border-bottom: 1px solid #eee;
+  
+          .avatar-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #d62872;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+  
+          .welcome-text {
+            text-align: left;
+  
+            .greeting {
+              margin: 0 0 4px;
+              font-weight: 600;
+              color: #333;
+              font-size: 15px;
+            }
+  
+            .badge {
+              font-size: 12px;
+              background: #fff0f6;
+              color: #d62872;
+              padding: 2px 8px;
+              border-radius: 10px;
+            }
+          }
+        }
+  
+        .sidebar-menu {
+          list-style: none;
+          padding: 16px 0 0;
+          margin: 0;
+          text-align: left;
+  
+          li {
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            margin-bottom: 4px;
+  
+            &:hover {
+              background-color: #f9f9f9;
+            }
+  
+            &.active {
+              background-color: #fff0f6;
+              color: #d62872;
+              font-weight: 600;
+            }
+          }
+        }
+      }
+  
+      /* 右側主卡片 */
+      .member-content-card {
+        flex: 1;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 28px 32px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        width: 100%;
+        box-sizing: border-box;
+  
+        .card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 16px;
+          border-bottom: 1px solid #eee;
+          margin-bottom: 20px;
+  
+          h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+          }
+  
+          .edit-mode-btn {
+            position: static;
+            background-color: #fff0f6;
+            color: #d62872;
+            border: 1px solid #d62872;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+  
+            &:hover {
+              background-color: #d62872;
+              color: #fff;
+            }
+          }
+        }
+  
+        .status-banner {
+          background-color: #f6ffed;
+          border: 1px solid #b7eb8f;
+          color: #389e0d;
+          padding: 10px 14px;
+          border-radius: 6px;
+          font-size: 13px;
+          margin-bottom: 18px;
+          text-align: left;
+        }
+  
+        .member-detail-form {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+  
+          .detail-row {
+            display: flex;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f2f2f2;
+            text-align: left;
+  
+            label {
+              width: 110px;
+              color: #666;
+              font-size: 14px;
+              flex-shrink: 0;
+            }
+  
+            .value-text {
+              color: #222;
+              font-size: 15px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+  
+              .verified-tag {
+                font-size: 11px;
+                background-color: #e6f7ff;
+                color: #1890ff;
+                padding: 2px 6px;
+                border-radius: 4px;
+              }
+            }
+  
+            input[type="text"],
+            input[type="email"],
+            input[type="date"] {
+              flex: 1;
+              max-width: 320px;
+              height: 38px;
+              padding: 0 12px;
+              border: 1px solid #d9d9d9;
+              border-radius: 6px;
+              font-size: 14px;
+              outline: none;
+  
+              &:focus {
+                border-color: #d62872;
+              }
+            }
+  
+            .checkbox-inline {
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              width: auto;
+              color: #333;
+              cursor: pointer;
+            }
+          }
+  
+          .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 10px;
+  
+            button {
+              position: static;
+              padding: 8px 24px;
+              border-radius: 20px;
+              font-size: 14px;
+              cursor: pointer;
+            }
+  
+            .cancel-btn {
+              background: #f5f5f5;
+              border: 1px solid #d9d9d9;
+              color: #666;
+            }
+  
+            .save-btn {
+              background: #d62872;
+              border: none;
+              color: #fff;
+              font-weight: 600;
+  
+              &:hover {
+                background: #b81d5e;
+              }
+            }
+          }
+        }
+      }
+    }
+  }

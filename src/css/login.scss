@@ -1,45 +1,45 @@
 .out-window {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5); // 半透明黑底
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999999; // 確保放在所有舊有 div 的最上層
-}
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
 
-.in-window {
-    max-width: 400px;
-    margin: 50px auto;
-    padding: 30px;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    text-align: center;
+  .in-window {
     position: relative;
-    z-index: 20;
-    min-height: fit-content; // 1. 確保卡片會根據內容自動撐高 
-    justify-content: center; // 水平置中
-    align-items: center;     // 垂直置中
-    width: 100%;
-}
+    width: 90%;
+    max-width: 400px;
+    padding: 30px 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    box-sizing: border-box;
 
-.in-window h2 {
-    margin-bottom: 20px;
-    color: #333;
-}
+    button[aria-label="關閉登入視窗"] {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #888;
+      cursor: pointer;
+      line-height: 1;
 
-.in-window button {
-    position: absolute;
-    top: 12px;
-    right: 15px;
-    background: none;
-    border: none;
-    font-size: 22px;
-    color: #888;
-    cursor: pointer;
-    line-height: 1;
+      &:hover {
+        color: #333;
+      }
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+  }
 }

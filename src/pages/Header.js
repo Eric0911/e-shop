@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { auth } from '../function/FirebaseConfig'; 
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { auth } from "../function/FirebaseConfig";
 
 function Header() {
   // 1. 建立 user 狀態，用來記錄目前是否已登入（null 代表未登入）
@@ -17,46 +17,65 @@ function Header() {
   // 3. 處理「登出」點擊事件
   const handleLogout = (e) => {
     e.preventDefault(); // 阻止 <a href="/"> 預設的直接跳轉行為
-    auth.signOut().then(() => {
-    });
+    auth.signOut().then(() => {});
   };
 
   return (
     <header>
-        <div className='gray-background'>
-          <div className='fix-header'>
-            <ul className='left-menu'>
-              <li className='cursor-color'><a href='/'>回首頁</a></li>
-              <div className='buried-search'>
-                <input id="buried-input" type="text" placeholder='請輸入關鍵字或品號' />
-                <button>搜尋</button>
-              </div>
-            </ul>
-            <ul className='right-menu'>
-              {/* 4. 條件渲染：如果 user 存在（已登入），只渲染「登出」；否則渲染「登入」與「註冊」[cite: 15] */}
-              {user ? (
-                <li className='menu-bar cursor-color auth'>
-                  <a id="logout" href='/' onClick={handleLogout}>登出</a>
+      <div className="gray-background">
+        <div className="fix-header">
+          <ul className="left-menu">
+            <li className="cursor-color">
+              <a href="/">回首頁</a>
+            </li>
+            <div className="buried-search">
+              <input
+                id="buried-input"
+                type="text"
+                placeholder="請輸入關鍵字或品號"
+              />
+              <button>搜尋</button>
+            </div>
+          </ul>
+          <ul className="right-menu">
+            {/* 4. 條件渲染：如果 user 存在（已登入），只渲染「登出」；否則渲染「登入」與「註冊」[cite: 15] */}
+            {user ? (
+              <li className="menu-bar cursor-color auth">
+                <a id="logout" href="/" onClick={handleLogout}>
+                  登出
+                </a>
+              </li>
+            ) : (
+              <>
+                <li className="menu-bar cursor-color unauth">
+                  <Link to="/Login" id="login">
+                    登入
+                  </Link>
                 </li>
-              ) : (
-                <>
-                  <li className='menu-bar cursor-color unauth'>
-                    <Link to="/Login" id="login">登入</Link>
-                  </li>
-                  <li className='menu-bar cursor-color unauth'>
-                    <Link to="/register">註冊</Link>
-                  </li>
-                </>
-              )}
-              <li className='menu-bar cursor-color'><a href='/'>會員中心</a></li>
-              <li className='menu-bar cursor-color'><a href='/'>查訂單</a></li>
-              <li className='menu-bar cursor-color'><a href='/'>追蹤清單</a></li>
-              <li className='menu-bar cursor-color'><a href='/'>折價券</a></li>
-              <li className='menu-bar cursor-color'><a href='/'>購物車</a></li>
-            </ul>
-          </div>
+                <li className="menu-bar cursor-color unauth">
+                  <Link to="/register">註冊</Link>
+                </li>
+              </>
+            )}
+            <li className="menu-bar cursor-color">
+              <Link to="/member">會員中心</Link>
+            </li>
+            <li className="menu-bar cursor-color">
+              <a href="/">查訂單</a>
+            </li>
+            <li className="menu-bar cursor-color">
+              <a href="/">追蹤清單</a>
+            </li>
+            <li className="menu-bar cursor-color">
+              <a href="/">折價券</a>
+            </li>
+            <li className="menu-bar cursor-color">
+              <a href="/">購物車</a>
+            </li>
+          </ul>
         </div>
-      </header>
+      </div>
+    </header>
   );
 }
 
