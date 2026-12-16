@@ -1,6 +1,7 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Link } from "react-router-dom";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -19,7 +20,7 @@ const Slide03 = ({ onBgChange }) => {
         className="custom-swiper">
 
         <SwiperSlide>
-          <a href='/'>
+          <Link to="/Product/0001">
             <img src="/images/slide030.webp" alt="banner0" />
             <div>
               <div>【萊爾富】11/16偷殺!Hi Cafe 冰/熱台茶18紅玉茶拿鐵 大杯(好禮即享券)</div>
@@ -31,7 +32,7 @@ const Slide03 = ({ onBgChange }) => {
                 <div>$60</div>              
               </div>
             </div>
-          </a>
+          </Link>
         </SwiperSlide>
         <SwiperSlide>
           <a href='/'>
@@ -49,7 +50,7 @@ const Slide03 = ({ onBgChange }) => {
           </a>
         </SwiperSlide>
         <SwiperSlide>
-          <a href='/'>
+          <Link to="/Product/0003">
             <img src="/images/slide032.webp" alt="banner0" />
             <div>
               <div>【3M】除塵紙拖把特惠組(可任選)</div>
@@ -61,7 +62,7 @@ const Slide03 = ({ onBgChange }) => {
                 <div>$499</div>              
               </div>
             </div>
-          </a>
+          </Link>
         </SwiperSlide>
         <SwiperSlide>
           <a href='/'>
