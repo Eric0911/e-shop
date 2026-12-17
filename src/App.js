@@ -9,6 +9,7 @@ import MemberCenter from './pages/MemberCenter';
 import Product from "./pages/Product";
 import { Routes, Route } from 'react-router-dom';
 import ScrollToTop from "./function/ScrollToTop";
+import ContactUs from "./pages/ContactUs";
 // 1. 引入你在 src/firebase.js 匯出的 db
 import './function/FirebaseConfig'; 
 
@@ -26,6 +27,7 @@ function App() {
         <Route path="/Product/:id" element={<Product />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/contact" element={<ContactUs />} />
       </Routes>
     </div>
   );

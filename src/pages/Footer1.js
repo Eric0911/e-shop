@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function Footer1() {
   return (
@@ -46,7 +47,7 @@ function Footer1() {
               <a href="/">快速到貨服務</a>
               <a href="/">折價券說明</a>
               <a href="/">FAQ 常見問題</a>
-              <a href="/">聯絡我們</a>
+              <Link to="/contact">聯絡我們</Link>
             </div>
             <div className="app cursor-color">
               <div>行動購物APP</div>
