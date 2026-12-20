@@ -11,6 +11,7 @@ import { Routes, Route } from 'react-router-dom';
 import ScrollToTop from "./function/ScrollToTop";
 import ContactUs from "./pages/ContactUs";
 import OrderHistory from "./pages/OrderHistory";
+import TrackList from "./pages/TrackList";
 // 1. 引入你在 src/firebase.js 匯出的 db
 import './function/FirebaseConfig'; 
 
@@ -30,6 +31,7 @@ function App() {
         <Route path="/terms" element={<Terms />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/orders" element={<OrderHistory />} />
+        <Route path="/tracklist" element={<TrackList />} />
       </Routes>
     </div>
   );

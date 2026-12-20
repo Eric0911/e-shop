@@ -64,7 +64,7 @@ function Header() {
               <Link to="/orders">訂單查詢</Link>
             </li>
             <li className="menu-bar cursor-color">
-              <a href="/">追蹤清單</a>
+              <Link to="/tracklist">追蹤清單</Link>
             </li>
             <li className="menu-bar cursor-color">
               <a href="/">折價券</a>
