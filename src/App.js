@@ -12,6 +12,7 @@ import ScrollToTop from "./function/ScrollToTop";
 import ContactUs from "./pages/ContactUs";
 import OrderHistory from "./pages/OrderHistory";
 import TrackList from "./pages/TrackList";
+import Coupons from "./pages/Coupons";
 // 1. 引入你在 src/firebase.js 匯出的 db
 import './function/FirebaseConfig'; 
 
@@ -32,6 +33,7 @@ function App() {
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/orders" element={<OrderHistory />} />
         <Route path="/tracklist" element={<TrackList />} />
+        <Route path="/coupons" element={<Coupons />} />
       </Routes>
     </div>
   );

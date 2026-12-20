@@ -67,7 +67,7 @@ function Header() {
               <Link to="/tracklist">追蹤清單</Link>
             </li>
             <li className="menu-bar cursor-color">
-              <a href="/">折價券</a>
+              <Link to="/coupons">折價券</Link>
             </li>
             <li className="menu-bar cursor-color">
               <a href="/">購物車</a>
