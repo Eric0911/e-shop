@@ -189,9 +189,10 @@ function Coupons() {
 
           <ul className="sidebar-menu">
             <li onClick={() => navigate("/member")}>個人資料管理</li>
-            <li onClick={() => navigate("/orders")}>歷史訂單查詢</li>
-            <li onClick={() => navigate("/tracklist")}>追蹤商品清單</li>
+            <li onClick={() => navigate("/cart")}>我的購物車</li>
             <li className="active">我的折價券</li>
+            <li onClick={() => navigate("/tracklist")}>追蹤商品清單</li>
+            <li onClick={() => navigate("/orders")}>歷史訂單查詢</li>
             <li onClick={() => navigate("/contact")}>聯繫客服</li>
             <li onClick={() => navigate("/")}>返回首頁逛逛</li>
           </ul>

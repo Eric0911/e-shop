@@ -9,35 +9,6 @@ import Searcher from "./Searcher";
 import Footer1 from "./Footer1";
 import Footer2 from "./Footer2";
 
-// 預設展示資料（當 Firestore 尚未建檔時作為畫面預覽）
-const MOCK_PRODUCT = {
-  id: "0001",
-  brand: "萊爾富 Hi-Life",
-  title: "【萊爾富】精選人氣超值組合包 / 咖啡寄杯電子票券（即買即用）",
-  subtitle: "限時快閃下殺★全台門市皆可兌換，分次領取超方便",
-  originalPrice: 650,
-  salePrice: 499,
-  promotions: [
-    "【滿額折】指定票券滿 $499 現折 $50",
-    "【刷卡回饋】指定銀行刷卡最高享 5% mo幣回饋",
-    "【快速到貨】付款完成後系統自動發送兌換條碼",
-  ],
-  specs: ["10杯超值組", "20杯家庭號", "30杯囤貨組"],
-  images: [
-    "https://via.placeholder.com/500x500/fff0f6/d62872?text=Product+Main+1",
-    "https://via.placeholder.com/500x500/f5f5f5/333333?text=Product+Detail+2",
-    "https://via.placeholder.com/500x500/e6f7ff/1890ff?text=Promo+Info+3",
-  ],
-  description:
-    "本商品為電子兌換券，購買後可於會員中心查看條碼。憑條碼至全台萊爾富門市櫃台即可掃描兌換，無使用期限限制，自用送禮兩相宜。",
-  specifications: [
-    { label: "品牌名稱", value: "萊爾富 Hi-Life" },
-    { label: "商品類型", value: "電子票券 / 門市兌換" },
-    { label: "適用門市", value: "全台萊爾富實體門市（特殊門市除外）" },
-    { label: "兌換期限", value: "無使用期限" },
-  ],
-};
-
 function Product() {
   const { id } = useParams(); // 從網址 /product/:id 取得商品編號
   const navigate = useNavigate();
@@ -93,7 +64,6 @@ function Product() {
     setQuantity((prev) => Math.max(1, prev + delta));
   };
 
-  // 加入購物車（可同步寫入 Firestore 該會員的購物車集合）
   const handleAddToCart = async (isDirectBuy = false) => {
     const currentUser = auth.currentUser;
     if (!currentUser) {
@@ -101,14 +71,18 @@ function Product() {
       navigate("/Login");
       return;
     }
-
-    const specName = typeof selectedSpec === "object" ? selectedSpec?.name : selectedSpec || "單一規格";
-    const finalPrice = typeof selectedSpec === "object" ? selectedSpec?.salePrice : product.salePrice;
-
+  
+    // ✅ 1. 從 selectedSpec 物件裡正確取出規格名稱與促銷價
+    const specName = selectedSpec?.name || product.specOptions?.[0]?.name || "單一規格";
+    const finalPrice = Number(
+      selectedSpec?.salePrice ?? product.specOptions?.[0]?.salePrice ?? 0
+    );
+  
     try {
       const db = firebase.firestore();
-      // 將商品寫入 users/{uid}/cart 子集合中
-      const cartItemId = `${product.id}_${selectedSpec}`;
+      // ✅ 2. 用 specName（字串）而不是 selectedSpec（物件）來組文件 ID
+      const cartItemId = `${product.id}_${specName}`;
+  
       await db
         .collection("users")
         .doc(currentUser.uid)
@@ -118,21 +92,19 @@ function Product() {
           {
             productId: product.id,
             title: product.title,
-            price: finalPrice, 
-            spec: specName,
-            price: product.salePrice,
-            spec: selectedSpec,
-            quantity: firebase.firestore.FieldValue.increment(quantity),
+            price: finalPrice, // ✅ 3. 寫入正確的數字價格
+            spec: specName,    // ✅ 4. 寫入正確的規格名稱
+            quantity: firebase.firestore.FieldValue.increment(Number(quantity || 1)),
             image: product.images?.[0] || "",
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
           },
           { merge: true }
         );
-
+  
       if (isDirectBuy) {
         navigate("/cart");
       } else {
-        showToast("已成功加入購物車！");
+        showToast(`已成功將「${specName}」加入購物車！`);
       }
     } catch (error) {
       console.error("加入購物車失敗：", error);

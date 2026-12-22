@@ -70,7 +70,7 @@ function Header() {
               <Link to="/coupons">折價券</Link>
             </li>
             <li className="menu-bar cursor-color">
-              <a href="/">購物車</a>
+              <Link to="/cart">購物車</Link>
             </li>
           </ul>
         </div>
