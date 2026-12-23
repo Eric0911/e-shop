@@ -417,7 +417,7 @@ function Cart() {
                     type="button"
                     className="btn-checkout"
                     disabled={selectedItems.length === 0}
-                    onClick={() => setShowCheckoutModal(true)}
+                    onClick={navigate("/checkout")}
                   >
                     前往結帳 ({selectedItems.length})
                   </button>
